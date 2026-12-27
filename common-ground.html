@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I made Common Ground | Eligio Campos</title>
+  <meta name="description" content="How Common Ground went from a class design to a live web app.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap story">
+    <a class="back" href="index.html">Back to home</a>
+
+    <header>
+      <h1>Common Ground</h1>
+      <p class="intro">Sac State events in one place, for students who would rather not go alone.</p>
+      <div class="buttons">
+        <a class="btn main" href="https://commonground.madebyprodigy.com">Open the app</a>
+        <a class="btn" href="https://github.com/prodigymaestromind/common_ground">See the code</a>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>The problem</h2>
+        <p>Campus events are spread across many places, and going alone can feel awkward. That is harder for transfer students, commuters and introverts.</p>
+      </section>
+
+      <section>
+        <h2>Who did what</h2>
+        <ul>
+          <li><strong>My class group (4 people):</strong> student interviews, research and the first Figma design. I did one interview, the task analysis, the design sketches and part of the Figma.</li>
+          <li><strong>Me, solo:</strong> turned the idea into a working app at Capital Hacks 5.0, then kept improving it. I decided what to build, tested it and released each version.</li>
+          <li><strong>AI:</strong> I used Claude to write most of the code.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ul>
+          <li>The app is built with React and hosted on GitHub Pages.</li>
+          <li>Events are stored in a PostgreSQL database on Supabase. Visitors can read them but can't change them.</li>
+          <li>The "I'm going" counter works without an account and collects no names or emails.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it was tested</h2>
+        <p>The app was checked at phone, iPad and laptop sizes. The counter was tested with several browsers at once, and with the database turned off to make sure events still show.</p>
+      </section>
+
+      <section>
+        <h2>A bug that got fixed</h2>
+        <p>Event times used the phone's own time zone, so someone in New York saw a 3pm event as 6pm. Now the app always shows Sacramento time. It was checked in Los Angeles, New York, Tokyo and UTC time.</p>
+      </section>
+
+      <section>
+        <h2>What's next</h2>
+        <p>Real sign-in with Sac State emails, then real chats. The people and chats in the app today are samples, and the app says so.</p>
+      </section>
+    </main>
+
+    <footer>Made by Prodigy</footer>
+  </div>
+</body>
+</html>

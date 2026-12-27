@@ -1,0 +1,72 @@
+/* =====================================================
+   madebyprodigy.com : colors, fonts and layout
+   Both pages (index.html and common-ground.html) use this.
+   ===================================================== */
+
+/* COLORS: change one here and it changes everywhere */
+:root {
+  --navy: #101a30;      /* page background */
+  --panel: #1a2745;     /* boxes */
+  --line: #34456e;      /* thin borders */
+  --gold: #ecca7c;      /* buttons and links */
+  --white: #f5f7fc;     /* main text */
+  --soft: #bcc7de;      /* quieter text */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--white);
+  font: 18px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Keeps everything in one centered column */
+.wrap { max-width: 860px; margin: 0 auto; padding: 72px 24px 48px; }
+
+h1 { font-size: clamp(44px, 10vw, 84px); line-height: 1; letter-spacing: -0.03em; margin: 0 0 20px; }
+h2 { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+h3 { font-size: 20px; margin: 0 0 4px; }
+p { margin: 0 0 16px; max-width: 62ch; }
+a { color: var(--gold); }
+section { margin-top: 64px; }
+
+.intro { font-size: 21px; color: var(--soft); max-width: 40ch; }
+
+/* BUTTONS */
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.btn {
+  display: inline-block; padding: 11px 22px; border-radius: 10px;
+  border: 1px solid var(--line); color: var(--white);
+  text-decoration: none; font-weight: 600;
+}
+.btn:hover { border-color: var(--gold); }
+.btn.main { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* COMMON GROUND box on the home page */
+.feature { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.feature img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--line); }
+.feature .text { padding: 28px; }
+
+/* OTHER PROJECTS: two side by side, stacked on a phone */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 20px; }
+.two p, .story p, .story li { color: var(--soft); }
+.two > div { border-top: 1px solid var(--line); padding-top: 16px; }
+
+/* STORY page */
+.story section { margin-top: 44px; }
+.story ul { padding-left: 22px; margin: 0; }
+.story li { margin-bottom: 8px; max-width: 62ch; }
+.story h1 { font-size: clamp(38px, 8vw, 64px); }
+.back { display: inline-block; margin-bottom: 32px; }
+
+footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+
+/* PHONES */
+@media (max-width: 600px) {
+  .wrap { padding-top: 48px; }
+  .two { grid-template-columns: 1fr; }
+  .feature .text { padding: 22px; }
+}
