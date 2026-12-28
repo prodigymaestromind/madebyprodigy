@@ -5,116 +5,185 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume | Eligio Campos</title>
   <meta name="description" content="Resume of Eligio Campos, computer science student at Sacramento State.">
-  <!-- Bump v= every time style.css changes, so browsers load the new one -->
-  <link rel="stylesheet" href="style.css?v=3">
+  <meta name="theme-color" content="#1a1d29">
+  <!-- Bump v= every time style.css or script.js changes, so browsers load the new one -->
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
-  <div class="wrap story">
-    <a class="back" href="index.html">Back to home</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
-      <h1>Eligio Campos</h1>
-      <p class="intro">Computer science student at Sacramento State, graduating Fall 2027. Sacramento, CA.</p>
-      <div class="buttons">
-        <a class="btn main" href="https://github.com/prodigymaestromind">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/eligio-campos">LinkedIn</a>
+  <!-- MENU: a side bar on wide screens, a row of buttons on phones. The same on every page. -->
+  <nav class="menu" aria-label="Main">
+    <a class="logo" href="index.html">Eligio Campos</a>
+    <div class="menu-groups">
+      <p class="menu-label">About me</p>
+      <ul>
+        <li><a href="index.html"><span aria-hidden="true">🏠</span> Home</a></li>
+        <li><a href="resume.html" aria-current="page"><span aria-hidden="true">📄</span> Resume</a></li>
+        <li><a href="index.html#experience"><span aria-hidden="true">💼</span> Experience</a></li>
+      </ul>
+      <p class="menu-label">Projects</p>
+      <ul>
+        <li><a href="index.html#common-ground"><span aria-hidden="true">🌉</span> Common Ground</a></li>
+        <li><a href="index.html#networking"><span aria-hidden="true">🌐</span> Networking</a></li>
+        <li><a href="index.html#oop"><span aria-hidden="true">🧩</span> Object-oriented</a></li>
+      </ul>
+      <p class="menu-label">Links</p>
+      <ul>
+        <li><a href="https://github.com/prodigymaestromind"><span aria-hidden="true">💻</span> GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/eligio-campos"><span aria-hidden="true">🤝</span> LinkedIn</a></li>
+      </ul>
+    </div>
+    <button class="snow-button" type="button" data-snow hidden></button>
+  </nav>
+
+  <div class="page" id="top">
+    <header class="hero hero-small profile">
+      <img class="photo" src="eligio-campos.jpg" width="480" height="480" alt="Eligio Campos at a StartupSac event">
+      <div>
+        <h1>Eligio Campos</h1>
+        <p class="intro">Computer science student at Sacramento State, graduating Fall 2027. Sacramento, CA.</p>
+        <p class="contact"><a href="https://github.com/prodigymaestromind">github.com/prodigymaestromind</a> <a href="https://www.linkedin.com/in/eligio-campos">linkedin.com/in/eligio-campos</a></p>
       </div>
     </header>
 
-    <main>
-      <!-- EDUCATION -->
-      <section>
-        <h2>Education</h2>
-        <h3>California State University, Sacramento</h3>
-        <p>B.S. Computer Science, expected Fall 2027</p>
-        <p>Relevant coursework: Object-Oriented Programming (Java, C++), Computer Networks, Computability &amp; Formal Languages, Human-Computer Interface Design</p>
-        <h3>Sacramento City College</h3>
-        <p>A.S. Computer Science, June 2024</p>
-      </section>
+    <main class="resume" id="main">
 
-      <!-- SKILLS -->
-      <section>
-        <h2>Technical skills</h2>
-        <ul>
-          <li><strong>Languages:</strong> Java, C++, Python, SQL, JavaScript, Assembly, HTML, CSS</li>
-          <li><strong>Databases:</strong> PostgreSQL (Supabase), MySQL, Oracle SQL</li>
-          <li><strong>Tools:</strong> Linux, Git, GitHub Actions, React, VS Code, PyCharm</li>
-        </ul>
-      </section>
+      <!-- LEFT SIDE: quick facts -->
+      <div class="resume-side">
+        <section class="accent-gold">
+          <h2>Education</h2>
+          <article class="entry">
+            <h3>California State University, Sacramento</h3>
+            <p class="meta">B.S. Computer Science, expected Fall 2027</p>
+            <p>Relevant coursework: Data Structures &amp; Algorithms, Software Engineering, Databases, Object-Oriented Programming (Java, C++), Computer Networks, Computability &amp; Formal Languages, Human-Computer Interface Design</p>
+          </article>
+          <article class="entry">
+            <h3>Sacramento City College</h3>
+            <p class="meta">A.S. Computer Science, June 2024</p>
+          </article>
+        </section>
+        <section class="accent-blue">
+          <h2>Technical skills</h2>
+          <ul>
+            <li><strong>Languages:</strong> Java, C++, Python, SQL, JavaScript, Assembly, HTML, CSS</li>
+            <li><strong>Databases:</strong> PostgreSQL (Supabase), MySQL, Oracle SQL</li>
+            <li><strong>Tools:</strong> Linux, Git, GitHub Actions, React, VS Code, PyCharm, Webflow, Replit</li>
+            <li><strong>Other:</strong> Microsoft Excel, SharePoint, Adobe Express, Microsoft Teams</li>
+          </ul>
+        </section>
+        <section class="accent-green">
+          <h2>Certificates</h2>
+          <ul>
+            <li>Introduction to Software Development, Amazon (Coursera)</li>
+          </ul>
+        </section>
+        <section class="accent-gold">
+          <h2>Leadership &amp; languages</h2>
+          <ul>
+            <li>Run a Discord server for each of my classes, about 50 students each, and help classmates with coursework</li>
+            <li>Spoken languages: English, Spanish</li>
+          </ul>
+        </section>
+      </div>
 
-      <!-- PROJECTS -->
-      <section>
-        <h2>Projects</h2>
-
-        <h3>Common Ground</h3>
-        <p>React, JavaScript, SQL, Supabase, GitHub Actions | Nov 2026 to now | <a href="https://commonground.madebyprodigy.com">Open the app</a></p>
-        <ul>
-          <li>Built and launched a live web app for finding Sac State events, starting solo at Capital Hacks 5.0</li>
-          <li>Set up a PostgreSQL database with access rules and an "I'm going" counter that collects no names or emails</li>
-          <li>Fixed a time zone bug that showed wrong event times outside California</li>
-          <li>Used AI-assisted development, based on UX designs from a 4-person class project</li>
-        </ul>
-
-        <h3 style="margin-top:28px">Model Access Gateway</h3>
-        <p>Java | Computer Networks</p>
-        <ul>
-          <li>Built the request handling for a Java gateway that serves many users at once, limits each user's requests by account level, and passes allowed requests to an AI chat service</li>
-          <li>Wrote the request checker that turns away broken or bad requests with the right error message</li>
-        </ul>
-
-        <h3 style="margin-top:28px">Edge API Security Engine</h3>
-        <p>Java | Computer Networks</p>
-        <ul>
-          <li>Built a Java security check that blocks bad requests by limiting how often each IP can call, checking login tokens, making sure users only see their own data, and validating what gets sent</li>
-        </ul>
-
-        <h3 style="margin-top:28px">Tic-Tac-Toe Game</h3>
-        <p>Java, Git | Object-Oriented Programming</p>
-        <ul>
-          <li>Built a game with a computer-controlled opponent, with AI help on the fork logic</li>
-        </ul>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section>
-        <h2>Experience</h2>
-
-        <h3>Covered California (UEI)</h3>
-        <p>Student Assistant | May 2025 to now</p>
-        <ul>
-          <li>Coordinate scheduling, logistics, and tech support for virtual and hybrid workshops</li>
-          <li>Create slide decks, workbooks, and workshop pages in SharePoint and Adobe Express</li>
-          <li>Review participant feedback with facilitators to improve sessions</li>
-        </ul>
-
-        <h3 style="margin-top:28px">Los Rios Community Colleges</h3>
-        <p>Computer Science Tutor &amp; Teaching Assistant | Aug 2023 to Dec 2024</p>
-        <ul>
-          <li>Tutored 10+ computer science students a day, one-on-one and in groups</li>
-          <li>Explained course material and answered questions during live lab sessions for classes of about 30</li>
-          <li>Maintained the computer science lab and managed walk-ins and appointments</li>
-        </ul>
-
-        <h3 style="margin-top:28px">Planet Fitness</h3>
-        <p>Team Member | July 2022 to Oct 2025</p>
-        <ul>
-          <li>Trained about 5 new employees and onboarded new members</li>
-          <li>Ran the front desk, including memberships, billing, and POS transactions</li>
-        </ul>
-      </section>
-
-      <!-- LEADERSHIP -->
-      <section>
-        <h2>Leadership &amp; certificates</h2>
-        <ul>
-          <li>Run a Discord server for each of my classes, about 50 students each, and help classmates with coursework</li>
-          <li>Introduction to Software Development, Amazon (Coursera)</li>
-          <li>Spoken languages: English, Spanish</li>
-        </ul>
-      </section>
+      <!-- RIGHT SIDE: work and projects -->
+      <div class="resume-main">
+        <section class="accent-blue">
+          <h2>Projects</h2>
+          <article class="entry">
+            <h3>Common Ground</h3>
+            <p class="meta">React, JavaScript, SQL, Supabase, GitHub Actions | Nov 2026 to now | <a href="https://commonground.madebyprodigy.com">Open the app</a></p>
+            <ul>
+              <li>Built and launched a live web app for finding Sac State events, starting solo at Capital Hacks 5.0</li>
+              <li>Set up a PostgreSQL database with access rules and an "I'm going" counter that collects no names or emails</li>
+              <li>Fixed a time zone bug that showed wrong event times outside California</li>
+              <li>Used AI-assisted development, based on UX designs from a 4-person class project</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Model Access Gateway</h3>
+            <p class="meta">Java | Computer Networks</p>
+            <ul>
+              <li>Built the request handling for a Java gateway that serves many users at once, limits each user's requests by account level, and passes allowed requests to an AI chat service</li>
+              <li>Wrote the request checker that turns away broken or bad requests with the right error message</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Edge API Security Engine</h3>
+            <p class="meta">Java | Computer Networks</p>
+            <ul>
+              <li>Built a Java security check that blocks bad requests by limiting how often each IP can call, checking login tokens, making sure users only see their own data, and validating what gets sent</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Reliable UDP Transfer</h3>
+            <p class="meta">Java | Computer Networks</p>
+            <ul>
+              <li>Wrote the sending side of a file transfer that survives lost and late packets, using a sliding window, timeouts and fast retransmit</li>
+              <li>Added congestion control and a timeout that adjusts to measured round-trip times</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Routing Controller</h3>
+            <p class="meta">Java | Computer Networks</p>
+            <ul>
+              <li>Wrote the code that rebuilds every router's forwarding table when a network link goes up, goes down or changes cost</li>
+              <li>Passes all 9 provided tests, including unreachable routers and equal-cost paths</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Conway's Game of Life</h3>
+            <p class="meta">Java, OpenGL | Object-Oriented Programming</p>
+            <ul>
+              <li>Built a live simulation on a reusable grid class, with wrap-around edges and boards loaded from a file or filled at random</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Tic-Tac-Toe Game</h3>
+            <p class="meta">Java, Git | Object-Oriented Programming</p>
+            <ul>
+              <li>Built a game with a computer-controlled opponent, with AI help on the fork logic</li>
+            </ul>
+          </article>
+        </section>
+        <section class="accent-green">
+          <h2>Experience</h2>
+          <article class="entry">
+            <h3>Covered California (UEI)</h3>
+            <p class="meta">Student Assistant | May 2025 to now</p>
+            <ul>
+              <li>Coordinate scheduling, logistics, and tech support for virtual and hybrid workshops</li>
+              <li>Create slide decks, workbooks, and workshop pages in SharePoint and Adobe Express</li>
+              <li>Review participant feedback with facilitators to improve sessions</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Los Rios Community Colleges</h3>
+            <p class="meta">Computer Science Tutor &amp; Teaching Assistant | Aug 2023 to Dec 2024</p>
+            <ul>
+              <li>Tutored 10+ computer science students a day, one-on-one and in groups</li>
+              <li>Explained course material and answered questions during live lab sessions for classes of about 30</li>
+              <li>Maintained the computer science lab and managed walk-ins and appointments</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <h3>Planet Fitness</h3>
+            <p class="meta">Team Member | July 2022 to Oct 2025</p>
+            <ul>
+              <li>Trained about 5 new employees and onboarded new members</li>
+              <li>Ran the front desk, including memberships, billing, and POS transactions</li>
+            </ul>
+          </article>
+        </section>
+      </div>
     </main>
 
-    <footer>Made by Prodigy</footer>
+    <footer class="footer">
+      <p>Made by Prodigy</p>
+      <p><a href="#top">Back to top</a></p>
+    </footer>
   </div>
 </body>
 </html>
