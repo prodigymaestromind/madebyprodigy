@@ -5,23 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eligio Campos</title>
   <meta name="description" content="Computer science student at Sacramento State. See my projects and resume.">
-  <meta name="theme-color" content="#1a1d29">
+  <meta name="theme-color" content="#161923">
   <!-- Bump v= every time style.css or script.js changes, so browsers load the new one -->
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- MENU: a side bar on wide screens, a row of buttons on phones. The same on every page. -->
+  <!-- MENU: a side bar on wide screens, a "Menu" button on phones. The same on every page. -->
   <nav class="menu" aria-label="Main">
     <a class="logo" href="#top">Eligio Campos</a>
-    <div class="menu-groups">
-      <p class="menu-label">About me</p>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu-groups">Menu</button>
+    <div class="menu-groups" id="menu-groups">
       <ul>
         <li><a href="#top"><span aria-hidden="true">🏠</span> Home</a></li>
-        <li><a href="resume.html"><span aria-hidden="true">📄</span> Resume</a></li>
-        <li><a href="#experience"><span aria-hidden="true">💼</span> Experience</a></li>
       </ul>
       <p class="menu-label">Projects</p>
       <ul>
@@ -29,13 +27,17 @@
         <li><a href="#networking"><span aria-hidden="true">🌐</span> Networking</a></li>
         <li><a href="#oop"><span aria-hidden="true">🧩</span> Object-oriented</a></li>
       </ul>
+      <p class="menu-label">About me</p>
+      <ul>
+        <li><a href="#experience"><span aria-hidden="true">💼</span> Experience</a></li>
+        <li><a href="resume.html"><span aria-hidden="true">📄</span> Resume</a></li>
+      </ul>
       <p class="menu-label">Links</p>
       <ul>
         <li><a href="https://github.com/prodigymaestromind"><span aria-hidden="true">💻</span> GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/eligio-campos"><span aria-hidden="true">🤝</span> LinkedIn</a></li>
       </ul>
     </div>
-    <button class="snow-button" type="button" data-snow hidden></button>
   </nav>
 
   <div class="page" id="top">

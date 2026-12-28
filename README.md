@@ -11,9 +11,10 @@ Live at https://madebyprodigy.com
 | `resume.html` | My resume |
 | `common-ground.html` | The story of how I made Common Ground |
 | `style.css` | Colors, fonts and layout for every page |
-| `script.js` | The "View code" pop-ups, menu highlight and December snow |
+| `script.js` | The "View code" pop-ups, phone menu and menu highlight |
 | `common-ground.png` | Picture of the app on the home page |
 | `eligio-campos.jpg` | My photo on the resume page |
+| `Eligio_Campos_Resume.pdf` | One-page resume, for the Download button (no phone number) |
 | `CNAME` | Tells GitHub Pages the web address |
 | `.nojekyll` | Empty file that tells GitHub Pages to show the files as they are |
 

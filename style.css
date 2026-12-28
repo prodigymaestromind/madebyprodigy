@@ -5,7 +5,7 @@
    1. Settings     5. Buttons        9. Code pop-up
    2. Base         6. Hero          10. Resume and story pages
    3. Page layout  7. Projects      11. Tablets and phones
-   4. Menu         8. Experience    12. Snow, 13. Printing
+   4. Menu         8. Experience    12. Printing
    ===================================================== */
 
 /* ---------- 1. SETTINGS: change a color here and it changes everywhere ---------- */
@@ -90,6 +90,12 @@ body { padding-left: var(--menu-width); }
   background: rgba(22, 25, 35, 0.94); border-right: 1px solid var(--line);
 }
 .logo { padding: 0 12px; color: var(--white); font-size: 19px; font-weight: 700; text-decoration: none; }
+.menu-groups { margin-top: 20px; }
+.menu-button {
+  display: none; padding: 9px 20px; border: 1px solid var(--gold); border-radius: 999px;
+  background: none; color: var(--gold); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.menu-button[aria-expanded="true"] { background: var(--gold); color: var(--on-gold); }
 .menu ul { margin: 0; padding: 0; list-style: none; }
 .menu-label { margin: 24px 0 6px; padding: 0 12px; color: var(--soft); font-size: 14px; font-weight: 600; }
 .menu li a {
@@ -149,7 +155,7 @@ body { padding-left: var(--menu-width); }
   display: flex; flex-direction: column; padding: 22px;
   background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.card:hover { border-color: var(--accent); }
+@media (hover: hover) { .card:hover { border-color: var(--accent); } }
 .card p { color: var(--soft); font-size: 16px; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
 
@@ -197,14 +203,32 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 }
 
 @media (max-width: 860px) {
-  /* The side menu becomes one row at the top that you can swipe */
+  /* The side menu becomes a bar at the top with a "Menu" button */
   :root { --menu-width: 0px; }
-  html { scroll-padding-top: 76px; }
-  .menu { position: sticky; inset: 0 auto auto; width: auto; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); overflow: visible; }
-  .logo, .menu-label { display: none; }
-  .menu-groups { display: flex; gap: 6px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
-  .menu ul { display: flex; gap: 6px; }
-  .menu li a { gap: 7px; padding: 6px 13px; font-size: 15px; background: rgba(255, 255, 255, 0.05); }
+  html { scroll-padding-top: 80px; }
+  .menu {
+    position: sticky; inset: 0 auto auto; width: auto; padding: 10px 18px;
+    flex-direction: row; align-items: center; justify-content: space-between;
+    background: #161923; border: 0; border-bottom: 1px solid var(--line); overflow: visible;
+  }
+  .logo { padding: 8px 0; }
+  .menu-button { display: block; }
+
+  /* The list that opens under the bar */
+  .menu-groups {
+    margin: 0; display: none; position: absolute; inset: 100% 0 auto; padding: 10px 18px 20px;
+    max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain;
+    background: #161923; border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5);
+  }
+  .menu.open .menu-groups { display: block; }
+  .menu-label { margin-top: 14px; }
+  .menu li a { padding: 10px 14px; font-size: 17px; }
+}
+
+@media (max-width: 860px) and (scripting: none) {
+  .menu { position: static; flex-wrap: wrap; }
+  .menu-button { display: none; }
+  .menu-groups { display: block; position: static; max-height: none; }
 }
 
 @media (max-width: 640px) {
@@ -216,6 +240,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   .photo { width: 128px; height: 128px; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .feature { padding: 18px; gap: 20px; }
+
+  /* Buttons share the row evenly and are big enough for a thumb */
+  .buttons, .card-actions { gap: 10px; }
+  .buttons .btn, .card-actions .btn { flex: 1 1 auto; padding: 11px 16px; text-align: center; }
+  .feature .btn-main { flex-basis: 100%; }
   .resume section { padding: 20px; }
   .group-title span { display: block; margin: 4px 0 0; }
 
@@ -231,22 +260,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
   html { scroll-behavior: auto; }
 }
 
-/* ---------- 12. SNOW: December only, made by script.js ---------- */
-.snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.snow span { position: absolute; top: -12px; border-radius: 50%; background: #dbe6fa; animation: fall linear infinite; }
-@keyframes fall { to { transform: translate(24px, 105vh); } }
-.snow-button { margin-top: auto; padding: 8px 12px; border: 0; background: none; color: var(--soft); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
-.snow-button:hover { color: var(--white); }
-@media (max-width: 860px) {
-  .snow-button { position: fixed; right: 14px; bottom: 14px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
-  .snow-label { display: none; }
-}
-
-/* ---------- 13. PRINTING: the resume page prints as black text on white, no photo ---------- */
+/* ---------- 12. PRINTING: the resume page prints as black text on white, no photo ---------- */
 @media print {
   :root { --white: #000; --soft: #222; --line: #999; --gold: #000; --blue: #000; --green: #000; --menu-width: 0px; --panel: #fff; --shadow: none; }
   body { background: #fff; font-size: 11pt; }
-  .menu, .footer, .buttons, .skip-link, .snow, .photo { display: none; }
+  .menu, .footer, .buttons, .skip-link, .photo { display: none; }
   .page { max-width: none; padding: 0; }
   .hero, .hero-small { padding: 0 0 12pt; }
   .resume { display: block; }

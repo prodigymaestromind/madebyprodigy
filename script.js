@@ -1,6 +1,6 @@
 // =====================================================
 // madebyprodigy.com
-//   1. Code pop-ups   2. Menu highlight   3. Snow
+//   1. Code pop-ups   2. Phone menu   3. Menu highlight
 // The site still works if this file doesn't load.
 // =====================================================
 
@@ -52,77 +52,75 @@ for (const link of document.querySelectorAll('[data-dialog]')) {
   })
 }
 
-// ---------- 2. MENU HIGHLIGHT ----------
-// On the home page, marks the section you're looking at
+// ---------- 2. PHONE MENU ----------
+// The "Menu" button opens and closes the list on small screens
 
-const sectionLinks = [...document.querySelectorAll('.menu a[href^="#"]:not(.logo)')]
-const sections = sectionLinks.map((link) => document.querySelector(link.hash))
+const menu = document.querySelector('.menu')
+const menuButton = document.querySelector('.menu-button')
 
-const watcher = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      const link = sectionLinks[sections.indexOf(entry.target)]
-      if (entry.isIntersecting) link.setAttribute('aria-current', 'true')
-      else link.removeAttribute('aria-current')
-    }
-  },
-  { rootMargin: '-35% 0px -64% 0px' }, // a thin line about a third of the way down the screen
-)
-sections.forEach((section) => watcher.observe(section))
-
-// ---------- 3. SNOW ----------
-// Falls from December 1 to January 1. The button turns it off, and the browser remembers.
-
-const SNOW_KEY = 'snow-off'
-const FLAKES = 28
-const today = new Date()
-const isSnowSeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() === 1)
-const wantsLessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
-const random = (min, max) => min + Math.random() * (max - min)
-
-// Saved settings can be blocked in private windows, so these never crash the page
-function readSnowOff() {
-  try { return localStorage.getItem(SNOW_KEY) === 'yes' } catch { return false }
-}
-function saveSnowOff(off) {
-  try { localStorage.setItem(SNOW_KEY, off ? 'yes' : 'no') } catch { /* not saved, that's fine */ }
+function setMenuOpen(open) {
+  menu.classList.toggle('open', open)
+  menuButton.setAttribute('aria-expanded', String(open))
+  menuButton.textContent = open ? 'Close' : 'Menu'
 }
 
-function makeSnow() {
-  const snow = document.createElement('div')
-  snow.className = 'snow'
-  snow.setAttribute('aria-hidden', 'true')
-  for (let i = 0; i < FLAKES; i++) {
-    const flake = document.createElement('span')
-    const size = random(3, 9)
-    flake.style.cssText = `left:${random(0, 100)}%; width:${size}px; height:${size}px; opacity:${random(0.15, 0.5)}; animation-duration:${random(12, 26)}s; animation-delay:-${random(0, 26)}s`
-    snow.append(flake)
+menuButton.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')))
+
+// Close after picking a link, tapping outside the menu, or pressing Esc
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.menu a') || !event.target.closest('.menu')) setMenuOpen(false)
+})
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenuOpen(false)
+    menuButton.focus()
   }
-  return snow
+})
+
+// ---------- 3. MENU HIGHLIGHT ----------
+// On the home page, lights up ONE link: the section you clicked or scrolled to.
+// The links are in the same order as the sections on the page.
+
+const sectionLinks = [...document.querySelectorAll('.menu-groups a[href^="#"]')]
+
+function highlight(activeLink) {
+  for (const link of sectionLinks) {
+    if (link === activeLink) link.setAttribute('aria-current', 'true')
+    else link.removeAttribute('aria-current')
+  }
 }
 
-if (isSnowSeason && !wantsLessMotion) {
-  const button = document.querySelector('[data-snow]')
-  const snow = makeSnow()
-  let off = readSnowOff()
+// The current section is the last one whose top has passed a line 40% down the screen
+function findCurrentLink() {
+  if (window.scrollY === 0) return sectionLinks[0]
 
-  const label = document.createElement('span')
-  label.className = 'snow-label'
-  button.append('❄️ ', label)
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+  if (atBottom) return sectionLinks.at(-1)
 
-  const show = () => {
-    snow.hidden = off
-    label.textContent = off ? 'Turn snow on' : 'Turn snow off'
-    button.setAttribute('aria-label', label.textContent)
-  }
+  const line = window.innerHeight * 0.4
+  const passed = sectionLinks.filter(
+    (link) => document.querySelector(link.hash).getBoundingClientRect().top <= line,
+  )
+  return passed.at(-1) ?? sectionLinks[0]
+}
 
-  button.addEventListener('click', () => {
-    off = !off
-    saveSnowOff(off)
-    show()
+if (sectionLinks.length > 0) {
+  // After a click, keep that link lit until the visitor scrolls by themselves.
+  // Without this, short sections near the bottom could light up the wrong link.
+  let clicked = sectionLinks.find((link) => link.hash === window.location.hash) ?? null
+  const update = () => highlight(clicked ?? findCurrentLink())
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]')
+    if (!link) return
+    clicked = sectionLinks.find((item) => item.hash === link.hash) ?? null
+    update()
   })
 
-  document.body.append(snow)
-  button.hidden = false
-  show()
+  for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
+    window.addEventListener(type, () => { clicked = null }, { passive: true })
+  }
+  window.addEventListener('scroll', update, { passive: true })
+  window.addEventListener('resize', update)
+  update()
 }
