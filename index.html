@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eligio Campos</title>
   <meta name="description" content="Computer science student at Sacramento State. See my projects.">
-  <link rel="stylesheet" href="style.css">
+  <!-- Bump v= every time style.css changes, so browsers load the new one -->
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <!-- TOP BAR: stays at the top while you scroll -->
@@ -182,7 +183,9 @@
 
     // 4.Retsrat Timer
     timerRunning = true;
-    timerStartedNanos = now;</code></pre>
+    timerStartedNanos = now;
+    timeouts++;
+}</code></pre>
             </details>
           </article>
           <article class="card">
@@ -234,18 +237,34 @@
         }
     }
     // 9. Return a locked table
-    return Collections.unmodifiableMap(table);</code></pre>
+    return Collections.unmodifiableMap(table);
+}</code></pre>
             </details>
           </article>
         </div>
 
         <h3 class="group">Object-oriented programming <span>Sac State</span></h3>
+        <p class="group-note">Code kept private at my instructor's request. Some parts came from class notes or AI help. Happy to walk through any of it in an interview.</p>
         <div class="grid">
+          <article class="card">
+            <h3>Conway's Game of Life</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">OpenGL</span><span class="tag">Inheritance</span></div>
+            <p>Cells live or die each tick based on their eight neighbors, drawn live in a window. The grid wraps at the edges, and boards load from a file or start random.</p>
+          </article>
           <article class="card">
             <h3>Tic-Tac-Toe vs. the Computer</h3>
             <div class="tags"><span class="tag">Java</span><span class="tag">Game logic</span><span class="tag">Git</span></div>
-            <p>You play against the computer. I wrote its strategy: it takes a winning move, blocks yours, handles forks, and picks the center and corners.</p>
-            <p class="note">Code kept private at my instructor's request. Happy to walk through it in an interview.</p>
+            <p>You play against the computer. It takes a winning move, blocks yours, watches for forks and goes for the center first. I had AI help with the fork logic.</p>
+          </article>
+          <article class="card">
+            <h3>OpenGL Renderer</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">OpenGL</span><span class="tag">LWJGL</span></div>
+            <p>Draws a bunny from triangle data in a file, and a grid of randomly colored tiles, using vertex and index buffers. One window manager class handles the window.</p>
+          </article>
+          <article class="card">
+            <h3>2D Grid Toolkit</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Algorithms</span><span class="tag">File I/O</span></div>
+            <p>Loads and saves number grids, finds the neighbors around any cell with wrap-around edges, and shuffles with Fisher-Yates-Knuth. The Game of Life is built on it.</p>
           </article>
         </div>
       </section>
