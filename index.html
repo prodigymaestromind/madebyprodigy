@@ -8,51 +8,268 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="wrap">
+  <!-- TOP BAR: stays at the top while you scroll -->
+  <nav class="topbar">
+    <div class="topbar-in">
+      <a class="logo" href="#top">Eligio Campos</a>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="resume.html">Resume</a>
+        <a href="https://github.com/prodigymaestromind">GitHub</a>
+        <a href="https://www.linkedin.com/in/eligio-campos">LinkedIn</a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- TOP: name, intro and buttons -->
+  <div class="wrap wide" id="top">
+
+    <!-- INTRO -->
     <header>
       <h1>Eligio Campos</h1>
-      <p class="intro">Computer science student at Sacramento State, graduating Fall 2027. I like databases, Linux and building things people can actually use.</p>
+      <p class="intro">Computer science student at Sacramento State, graduating Fall 2027. I like backend work, networking, databases and Linux, and building things people can actually use.</p>
       <div class="buttons">
-        <a class="btn main" href="https://github.com/prodigymaestromind">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/eligio-campos">LinkedIn</a>
+        <a class="btn main" href="#projects">See my projects</a>
         <a class="btn" href="resume.html">Resume</a>
+        <a class="btn" href="https://github.com/prodigymaestromind">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/eligio-campos">LinkedIn</a>
       </div>
     </header>
 
     <main>
-      <!-- MAIN PROJECT -->
-      <section class="feature">
-        <img src="common-ground.png" width="1280" height="720" alt="Common Ground welcome page: Campus events. People to go with.">
-        <div class="text">
-          <h2>Common Ground</h2>
-          <p>A live web app that puts Sac State events in one place. I started it solo at a hackathon and kept building it after, with a real database and its own web address.</p>
-          <div class="buttons">
-            <a class="btn main" href="https://commonground.madebyprodigy.com">Open the app</a>
-            <a class="btn" href="common-ground.html">How I made it</a>
-            <a class="btn" href="https://github.com/prodigymaestromind/common_ground">See the code</a>
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <!-- MAIN PROJECT -->
+        <div class="feature">
+          <img src="common-ground.png" width="1280" height="720" alt="Common Ground welcome page: Campus events. People to go with.">
+          <div class="text">
+            <p class="eyebrow">Featured: web app</p>
+            <h3 class="big">Common Ground</h3>
+            <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span></div>
+            <p>A live web app that puts Sac State events in one place. I started it solo at a hackathon and kept building it after, with a real database and its own web address.</p>
+            <div class="buttons">
+              <a class="btn main" href="https://commonground.madebyprodigy.com">Open the app</a>
+              <a class="btn" href="common-ground.html">How I made it</a>
+              <a class="btn" href="https://github.com/prodigymaestromind/common_ground">GitHub</a>
+            </div>
           </div>
+        </div>
+
+        <!-- GROUP: copy an <article class="card"> to add a project -->
+        <h3 class="group">Networking &amp; security <span>Computer Networks, Sac State</span></h3>
+        <div class="grid">
+          <article class="card">
+            <h3>Model Access Gateway</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">HTTP</span><span class="tag">Concurrency</span><span class="tag">Redis</span></div>
+            <p>A gateway that handles many users at once, limits each user's requests by account level, and passes allowed ones to an AI chat service.</p>
+            <div class="card-actions">
+              <a class="btn small" href="https://github.com/prodigymaestromind/model-access-gateway">GitHub</a>
+            </div>
+            <details>
+              <summary>View code</summary>
+              <p class="code-label">From <a href="https://github.com/prodigymaestromind/model-access-gateway/blob/main/Gateway.java">Gateway.java</a>, part I wrote</p>
+              <pre><code>private static String readLine(InputStream input, int[] consumed) throws IOException {
+
+        var line = new ByteArrayOutputStream();
+        while (true) {
+            // Reads one byte of data
+            int b = input.read();
+
+            // IF EOF or read error it throws error
+            if (b == -1) {
+                throw new RequestException(&quot;Unexpected end of request&quot;);
+            }
+
+            // Increments number of header bytes and throws error if max byte size is reached
+            consumed[0]++;
+            if (consumed[0] &gt; MAX_HEADER_BYTES) {
+                throw new RequestException(&quot;Request header section too large&quot;);
+            }
+
+            // Checks if in CRLF format
+            if (b == &#x27;\r&#x27;) {
+                if ((input.read()) != &#x27;\n&#x27;) {
+                    throw new RequestException(&quot;queries must end with CRLF&quot;);
+                }
+                // Increments the number of headers found
+                consumed[0]++;
+                // Returns the header
+                return line.toString(StandardCharsets.US_ASCII);
+            }
+
+            // Checks if not in CRLF format
+            if (b == &#x27;\n&#x27;) {
+                throw new RequestException(&quot;Bare LF in request header&quot;);
+            }
+
+            // Writes the data
+            line.write(b);
+        }</code></pre>
+            </details>
+          </article>
+          <article class="card">
+            <h3>Edge API Security Engine</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">API security</span><span class="tag">Rate limiting</span></div>
+            <p>Checks every API request in layers: per-IP rate limits, login tokens, data-ownership checks and request validation.</p>
+            <div class="card-actions">
+              <a class="btn small" href="https://github.com/prodigymaestromind/edge-api-security-engine">GitHub</a>
+            </div>
+            <details>
+              <summary>View code</summary>
+              <p class="code-label">From <a href="https://github.com/prodigymaestromind/edge-api-security-engine/blob/main/EdgePolicy.java">EdgePolicy.java</a>, part I wrote</p>
+              <pre><code>public boolean allowRateLimit(String ip, long nowMs) {
+    // 1. look up &quot;ip&quot; in &quot;buckets&quot; hashmap
+    TokenBucket currbucket = buckets.get(ip);
+
+    // 2. If the currentbucket is not in bucket list then create new one with max capacity of tokens
+    if (currbucket == null) {
+        currbucket = new TokenBucket(bucketCapacity, nowMs);
+        buckets.put(ip, currbucket);
+    }
+
+    // 3. get number of tokens based on to refill based on elapsedSec
+    double elapsedSec = Math.max(0.0, (nowMs - currbucket.lastMs) / 1000.0);
+
+    // 4. Get refil the smallest number of token between bucket capacity and elapsed time
+    currbucket.tokens = Math.min(bucketCapacity, currbucket.tokens + elapsedSec * refillPerSec);
+
+    // 5. Set time since last request to nowMs
+    currbucket.lastMs = nowMs;
+
+    // 6. Checks if current tokens has at least 1 value to then use
+    if (currbucket.tokens &gt;= 1.0) {
+        currbucket.tokens--;
+        return true;
+    }
+    // 7. If no more tokens in bucket got for the IP then return false.
+    else {
+        return false;
+    }
+}</code></pre>
+            </details>
+          </article>
+          <article class="card">
+            <h3>Reliable UDP Transfer</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">UDP</span><span class="tag">Congestion control</span></div>
+            <p>Sends files reliably over UDP using the same ideas as TCP: a sliding window, retransmits and congestion control.</p>
+            <div class="card-actions">
+              <a class="btn small" href="https://github.com/prodigymaestromind/reliable-udp-transfer">GitHub</a>
+            </div>
+            <details>
+              <summary>View code</summary>
+              <p class="code-label">From <a href="https://github.com/prodigymaestromind/reliable-udp-transfer/blob/main/sender.java">sender.java</a>, part I wrote</p>
+              <pre><code>private void handleTimeout(long now) {
+
+    // 1. Collapse Congestion Window
+    ssthresh = (int)Math.max(Math.floor(cwnd / 2), 2.0);
+    cwnd = 1;
+    caAckCredits = 0;
+    duplicateAckCount = 0;
+
+    // 2. Exponentially Back Off Timer
+    double oldRtoMS = rtoMs;
+    rtoMs = Math.min(rtoMs * 2, MAX_RTO_MS);
+
+    int remainingSegments = nextSeqNum - base;
+    logTimeout(remainingSegments, oldRtoMS);
+    logCwnd();
+
+    // 3. Resend Entire Outstanding flight [base, next sequence)
+    for (int seq = base; seq &lt; nextSeqNum; seq++){
+        retransmit(seq, &quot;timeout&quot;, now); // sets retransmitted = true
+    }
+
+    // 4.Retsrat Timer
+    timerRunning = true;
+    timerStartedNanos = now;</code></pre>
+            </details>
+          </article>
+          <article class="card">
+            <h3>Routing Controller</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Routing</span><span class="tag">Graphs</span></div>
+            <p>Rebuilds every router's forwarding table from shortest paths whenever a network link goes up or down.</p>
+            <div class="card-actions">
+              <a class="btn small" href="https://github.com/prodigymaestromind/routing-controller">GitHub</a>
+            </div>
+            <details>
+              <summary>View code</summary>
+              <p class="code-label">From <a href="https://github.com/prodigymaestromind/routing-controller/blob/main/cpe.java">cpe.java</a>, part I wrote</p>
+              <pre><code>Map&lt;String, RouteEntry&gt; build(GraphSnapshot topology, ShortestPathResult paths) {
+
+    // 1. Grab the 3 things Dijkstra gave us
+    String source = paths.source();
+    Map&lt;String, Long&gt; distances = paths.distances();
+    Map&lt;String, String&gt; predecessors = paths.predecessors();
+
+    // 2. Make a brand-new empty table (destination -&gt; entry)
+    Map&lt;String, RouteEntry&gt; table = new TreeMap&lt;&gt;();
+
+    // 3. Enumerate all known destinations. Including unreachable ones
+    // Notes: topology is the graph snapshot passed into build.
+    //        adjacency() gets the actual map inside the build.
+
+    for (String destination : topology.adjacency().keySet()){
+        // 4. If destination is itself, then cost is 0. Ex: S -&gt; S
+        if (destination.equals(source)){
+            table.put(destination, new RouteEntry(source, 0L, true));
+        }
+        // 5. If destination is unreachable then there is no route to it. Ex: S -&gt; U
+        else if (!distances.containsKey(destination)){
+            table.put(destination, RouteEntry.unreachable());
+        }
+        // 6. If destination is a NON-SELF destination
+        else {
+            //Reachable non-self: first hop, solver&#x27;s Long total cost, true.
+            // Keep looping backwards from destination till we reach source
+            // Ex: dest = E, source = B ;  E -&gt; D -&gt; C -&gt; B (STOP HERE SINCE C predecessor is B)
+            // Next hop ==&gt; C
+            String current = destination;
+            // 7. LOOP till we find source next hop
+            while (!predecessors.get(current).equals(source)){
+                current = predecessors.get(current);
+            }
+            // 8. Add value with cost to table ; Current ==&gt; first hop from the source.
+            table.put(destination, new RouteEntry(current, distances.get(destination), true));
+        }
+    }
+    // 9. Return a locked table
+    return Collections.unmodifiableMap(table);</code></pre>
+            </details>
+          </article>
+        </div>
+
+        <h3 class="group">Object-oriented programming <span>Sac State</span></h3>
+        <div class="grid">
+          <article class="card">
+            <h3>Tic-Tac-Toe vs. the Computer</h3>
+            <div class="tags"><span class="tag">Java</span><span class="tag">Game logic</span><span class="tag">Git</span></div>
+            <p>You play against the computer. I wrote its strategy: it takes a winning move, blocks yours, handles forks, and picks the center and corners.</p>
+            <p class="note">Code kept private at my instructor's request. Happy to walk through it in an interview.</p>
+          </article>
         </div>
       </section>
 
-      <!-- OTHER PROJECTS: copy one <div> to add another -->
-      <section>
-        <h2>Other projects</h2>
-        <div class="two">
-          <div>
-            <h3>Model Access Gateway</h3>
-            <p>A Java gateway that handles many users at once, limits each user's requests by account level, and passes allowed ones to an AI chat service. Built for Computer Networks.</p>
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="jobs">
+          <div class="job">
+            <h3>Covered California (UEI)</h3>
+            <p class="meta">Student Assistant · May 2025 to now</p>
+            <p>Coordinate scheduling, logistics and tech support for virtual and hybrid workshops.</p>
           </div>
-          <div>
-            <h3>Edge API Security Engine</h3>
-            <p>A Java security check that blocks bad requests with rate limits, login tokens and data-ownership checks. Built for Computer Networks.</p>
+          <div class="job">
+            <h3>Los Rios Community Colleges</h3>
+            <p class="meta">CS Tutor &amp; Teaching Assistant · Aug 2023 to Dec 2024</p>
+            <p>Tutored 10+ computer science students a day and supported lab sessions for classes of about 30.</p>
           </div>
-          <div>
-            <h3>Tic-Tac-Toe</h3>
-            <p>A Java game where you play against the computer. Built for Object-Oriented Programming.</p>
+          <div class="job">
+            <h3>Planet Fitness</h3>
+            <p class="meta">Team Member · July 2022 to Oct 2025</p>
+            <p>Trained about 5 new employees and ran the front desk, memberships and billing.</p>
           </div>
         </div>
+        <div class="buttons"><a class="btn" href="resume.html">Full resume</a></div>
       </section>
     </main>
 
